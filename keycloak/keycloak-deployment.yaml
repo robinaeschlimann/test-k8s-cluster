@@ -4,6 +4,10 @@ metadata:
   name: keycloak
 spec:
   replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
   selector:
     matchLabels:
       app: keycloak
